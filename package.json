@@ -52,7 +52,7 @@
     "@typescript-eslint/parser": "7.18.0",
     "eslint": "9.39.2",
     "eslint-config-airbnb": "19.0.4",
-    "eslint-config-prettier": "10.1.8",
+    "eslint-config-prettier": "10.1.9",
     "eslint-plugin-import": "2.32.0",
     "mocha": "11.7.5",
     "np": "11.2.1",
