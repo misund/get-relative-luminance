@@ -1,4 +1,20 @@
+import { colord } from 'colord'
 import parseColor from 'parse-color'
+
+const parseRgba = (color: string) => {
+  const value = color.trim().toLowerCase()
+  if (value === 'transparent') return [0, 0, 0, 0]
+
+  const parsed = colord(value)
+  if (!parsed.isValid()) {
+    // Keep named colors and legacy formats such as HSV and CMYK.
+    return parseColor(value).rgba
+  }
+
+  // toRgb() would round fractional channels before linearization.
+  const { r, g, b, a } = parsed.rgba
+  return [r, g, b, a]
+}
 
 /**
  * Calculate relative luminance.
@@ -19,9 +35,7 @@ const getRelativeLuminance = (
     // return 0;
   }
 
-  const {
-    rgba: [r, g, b, a],
-  } = parseColor(color)
+  const [r, g, b, a] = parseRgba(color)
 
   // @TODO: account for alpha values (rgba etc)
   // Lea Verou has a good looking approach:
