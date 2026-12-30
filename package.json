@@ -60,6 +60,7 @@
     "typescript": "5.9.3"
   },
   "dependencies": {
+    "colord": "2.14.1",
     "parse-color": "1.0.0"
   }
 }
